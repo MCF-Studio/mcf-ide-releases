@@ -2,15 +2,16 @@
 
 <!-- capture : logo MCF-IDE (icône de l'app), environ 128 px de large -->
 
-# MCF-IDE : l'IDE pour Windows avec l'IA intégrée
+# MCF-IDE : l'IDE pour Windows et Linux avec l'IA intégrée
 
-**Éditeur de code pour Windows avec Claude, Codex, Ollama, les serveurs MCP et un débogueur intégré.**
+**Éditeur de code pour Windows avec Claude, Codex, Ollama et les serveurs MCP.**
 **Une alternative à VS Code et à Cursor, construite en Rust avec Tauri 2, Vue 3 et Monaco, l'éditeur de VS Code.**
 
 [![Dernière version](https://img.shields.io/github/v/release/MCF-Studio/mcf-ide-releases?label=version&color=E4572E)](https://github.com/MCF-Studio/mcf-ide-releases/releases/latest)
 [![Téléchargements](https://img.shields.io/github/downloads/MCF-Studio/mcf-ide-releases/total?label=t%C3%A9l%C3%A9chargements&color=2b7bb9)](https://github.com/MCF-Studio/mcf-ide-releases/releases)
 [![Date de sortie](https://img.shields.io/github/release-date/MCF-Studio/mcf-ide-releases?label=sortie)](https://github.com/MCF-Studio/mcf-ide-releases/releases/latest)
 [![Plateforme Windows x64](https://img.shields.io/badge/plateforme-Windows%20x64-0078D6)](#-configuration-requise)
+[![Linux (bêta)](https://img.shields.io/badge/Linux-b%C3%AAta%20AppImage%20%2F%20.deb-FCC624?logo=linux&logoColor=black)](https://github.com/MCF-Studio/mcf-ide-releases/releases/tag/v0.0.14-beta.1)
 [![Code signé Authenticode : MCF Studio](https://img.shields.io/badge/code%20sign%C3%A9-MCF%20Studio%20(Authenticode)-2ea44f)](#-sécurité)
 
 [![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
@@ -18,18 +19,18 @@
 [![Vue 3](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)](https://vuejs.org)
 [![Monaco](https://img.shields.io/badge/%C3%A9diteur-Monaco-1e1e1e)](https://github.com/microsoft/monaco-editor)
 
-### [⬇️ Télécharger MCF-IDE pour Windows (dernière version)](https://github.com/MCF-Studio/mcf-ide-releases/releases/latest/download/MCF-IDE_x64-setup.exe)
+### [⬇️ Télécharger MCF-IDE pour Windows (dernière version)](https://github.com/MCF-Studio/mcf-ide-releases/releases/latest)
 
-[![Télécharger MCF-IDE pour Windows](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-MCF--IDE%20pour%20Windows-E4572E?style=for-the-badge)](https://github.com/MCF-Studio/mcf-ide-releases/releases/latest/download/MCF-IDE_x64-setup.exe)
+[![Télécharger MCF-IDE pour Windows](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-MCF--IDE%20pour%20Windows-E4572E?style=for-the-badge)](https://github.com/MCF-Studio/mcf-ide-releases/releases/latest)
 
-Le bouton télécharge directement l'installateur signé (`MCF-IDE_x64-setup.exe`). Toutes les versions : [Releases](https://github.com/MCF-Studio/mcf-ide-releases/releases).
+Fichier à prendre : `MCF-IDE_<version>_x64-setup.exe`, dans **Assets**.
 
 </div>
 
-![MCF-IDE, l'IDE pour Windows avec l'IA intégrée : arborescence, plan du projet et chat Claude](images/mcf-ide-plan-du-projet.png)
+<!-- capture : vue d'ensemble de l'IDE, thème MCF : arborescence à gauche, code au centre, chat IA à droite, terminal en bas (1280×800) -->
 
-MCF-IDE est l'éditeur de code de [MCF Studio](https://mcfstudio.fr), pensé pour Windows.
-Tu ouvres un projet, tu codes, tu débogues, tu lances tes scripts, tu commites.
+MCF-IDE est l'éditeur de code de [MCF Studio](https://mcfstudio.fr), pour Windows, et maintenant Linux en bêta.
+Tu ouvres un projet, tu codes, tu cherches, tu lances une commande, tu commites.
 L'IA travaille avec toi dans le même écran, et elle te demande avant d'agir.
 
 > Ce dépôt ne contient pas le code source : seulement les versions publiées.
@@ -66,7 +67,6 @@ L'IA travaille avec toi dans le même écran, et elle te demande avant d'agir.
 - **@ pour joindre** un fichier ou un dossier. Glisser un fichier ou un onglet sur le chat le joint aussi.
 - **Jusqu'à 4 chats en même temps**. Si deux chats veulent le même fichier, le second attend. Les commandes passent une à une.
 - **Historique des conversations** : en rouvrir une reprend le contexte.
-- **Règles du projet** : un `AGENTS.md`, `CLAUDE.md` ou `.mcf-ide/regles.md` est proposé dans le chat. L'IA ne le suit qu'après ton accord, redemandé si le texte change. Tes consignes et ces règles vont à tous les modèles.
 - **Bouton Stop** : arrête tout de suite l'IA et ses commandes.
 
 <!-- capture : chat IA avec une action repliée sur une ligne et le récapitulatif des fichiers changés -->
@@ -95,9 +95,6 @@ L'IA travaille avec toi dans le même écran, et elle te demande avant d'agir.
 - **Aperçus** : Markdown, images (png, jpg, webp, svg…), polices (ttf, otf, woff).
 - **Comparaison côte à côte**, aussi pour les images.
 - **Texte rendu après un plantage** : il revient dans son onglet. Il est gardé chiffré sur ton PC.
-- **Historique local de chaque fichier** : à chaque enregistrement, la version d'avant est gardée chiffrée sur ton PC (50 versions, 30 jours). Compare une ancienne version et remets-la en un clic.
-
-![Historique local de MCF-IDE : anciennes versions d'un fichier, gardées à chaque enregistrement](images/mcf-ide-historique-local.png)
 - **Fichier changé par un autre programme** : relu, et l'IDE demande quoi garder si tu as du texte non enregistré.
 - **Ouvrir un fichier seul**, sans dossier, et **« Ouvrir avec »** depuis l'explorateur de Windows.
 - **Corbeille du dossier** : retrouve, regarde et restaure ce qui a été supprimé.
@@ -109,19 +106,6 @@ L'IA travaille avec toi dans le même écran, et elle te demande avant d'agir.
 - **Recherche dans le projet** (Ctrl+Maj+F) : expression régulière, mot entier, fichiers à inclure ou exclure. Respecte `.gitignore`.
 - **Remplacer dans le dossier** avec aperçu, cases à cocher, confirmation et annulation.
 - **Terminal intégré**, en onglets. Un chemin affiché s'ouvre d'un clic dans l'éditeur.
-- **Panneau Scripts** : les scripts de `package.json` (npm, pnpm, yarn, bun), `Cargo.toml`, du `Makefile` et de `deno.json` se lancent d'un clic, chacun dans son terminal.
-
-![Panneau Scripts de MCF-IDE : scripts npm et cargo du projet, lancés d'un clic](images/mcf-ide-scripts.png)
-
-### 🐞 Débogueur (nouveau en 0.0.13)
-
-- **Points d'arrêt** d'un clic dans la marge ou avec F9. Ils suivent leur ligne quand tu modifies le code.
-- **F5** lancer ou continuer, **F10** pas à pas, **F11** entrer, **Maj+F11** sortir, **Maj+F5** arrêter.
-- **Pile d'appels, variables dépliables, console** pour évaluer une expression pendant la pause.
-- **Python** avec debugpy, **Rust, C et C++** avec lldb-dap (protocole DAP de VS Code).
-- Débogueur absent ? Un bouton **Installer** lance `pip install debugpy` ou `winget install LLVM.LLVM` dans un terminal, après t'avoir montré la commande.
-
-![Débogueur de MCF-IDE : point d'arrêt dans la marge et panneau Débogage](images/mcf-ide-debogueur.png)
 
 ### 🌿 Git complet
 
@@ -131,18 +115,17 @@ L'IA travaille avec toi dans le même écran, et elle te demande avant d'agir.
 - Utilise le `git.exe` de ton PC : tes identifiants, tes hooks et tes réglages restent les tiens.
 - Un fichier au nom de secret (`.env`, clé…) est signalé avant le commit.
 
-![Panneau Git de MCF-IDE : index, comparaison côte à côte et fichier secret signalé](images/mcf-ide-git.png)
+<!-- capture : panneau Git avec l'historique en graphe -->
 
 ### 🗺️ Plan du projet
 
 - Ctrl+Alt+P : l'architecture du projet en blocs et en flèches. « A → B » se lit « A utilise B ».
-- **Mis à jour tout seul** en arrière-plan après un enregistrement, une opération Git ou un message de l'IA.
 - Lu dans les fichiers, sans IA : TypeScript, JavaScript, Vue, Svelte, Astro, HTML, Rust, Python.
 - Alertes calculées : boucles, fichiers énormes, modules centraux, fichiers sans lien.
 - Le plan dit ce qu'il ne sait pas : liens non résolus, fichiers non lus, dossiers ignorés.
 - « Demander une explication » à l'IA sur un bloc, et « Voir dans le plan » un changement proposé par l'IA.
 
-
+<!-- capture : plan du projet avec un bloc choisi et ses liens colorés -->
 
 ### 🧩 Plugins et thèmes : Open VSX, VS Code, plugins maison
 
@@ -159,8 +142,7 @@ L'IA travaille avec toi dans le même écran, et elle te demande avant d'agir.
 
 - Réglages dans un onglet à côté du code, avec recherche, effet en direct, export et import.
 - Mise à jour automatique : un bouton « Mise à jour » apparaît en haut, un clic installe et relance l'IDE avec tes onglets.
-- Compte [mcfstudio.fr](https://mcfstudio.fr) facultatif : pseudo, avatar et statut premium. Les comptes premium peuvent choisir le **canal bêta** des mises à jour.
-- **Statistiques de travail** : temps actif par jour, projet et langage, caractères tapés, lignes ajoutées, série de jours. Tout reste sur ton PC.
+- Compte [mcfstudio.fr](https://mcfstudio.fr) facultatif : pseudo, avatar et statut premium.
 - Barre de titre aux couleurs de l'IDE, icône dans la zone de notification.
 
 ## 🔒 Sécurité
@@ -225,16 +207,15 @@ Get-FileHash .\MCF-IDE_<version>_x64-setup.exe -Algorithm SHA256
 
 | Élément | Besoin |
 |---|---|
-| Système | Windows 64 bits (x64). Conçu et essayé sous Windows 11 |
-| Moteur d'affichage | Microsoft Edge WebView2, déjà présent sur Windows 11 |
+| Système | Windows 64 bits (x64), conçu et essayé sous Windows 11. **Linux 64 bits en bêta** : AppImage (distributions de 2022 et plus) ou .deb (Debian, Ubuntu, Mint), essayé sur Ubuntu 24.04 et Debian 12 |
+| Moteur d'affichage | Microsoft Edge WebView2 (déjà présent sur Windows 11) ; WebKitGTK sous Linux (inclus dans l'AppImage) |
 | Git (facultatif) | Git pour Windows, pour le panneau Git |
 | Chat Claude (facultatif) | [Claude Code](https://code.claude.com/docs/en/setup) installé, avec une connexion faite depuis l'IDE |
 | Chat Codex (facultatif) | [Codex CLI](https://developers.openai.com/codex/cli) installé |
 | IA locale (facultatif) | [Ollama](https://ollama.com) ou [LM Studio](https://lmstudio.ai) |
 | Serveurs de langage (facultatif) | rust-analyzer, Pyright ou pylsp, gopls, clangd |
-| Débogueur (facultatif) | debugpy pour Python, lldb-dap (LLVM) pour Rust, C et C++ : installables d'un clic depuis le panneau Débogage |
 
-L'IDE n'installe rien sans te le demander. S'il manque un programme, il le dit, et pour les débogueurs il propose de lancer l'installation officielle sous tes yeux.
+L'IDE n'installe rien à ta place. S'il manque un programme, il le dit et donne l'adresse officielle.
 
 ## ❓ FAQ
 
@@ -265,26 +246,29 @@ Non. Ce dépôt public contient seulement les installateurs et les fichiers de m
 **Windows affiche un avertissement au premier lancement ?**
 L'installateur est signé « MCF Studio ». SmartScreen peut encore prévenir pour un éditeur récent. Vérifie la signature comme indiqué dans [Installation](#-installation).
 
-**Peut-on déboguer son code ?**
-Oui depuis la 0.0.13 : Python, Rust, C et C++, avec points d'arrêt, pas à pas, variables et console. JavaScript et TypeScript sous Node arrivent ensuite.
+**Y a-t-il une version Linux ?**
+Oui, en bêta depuis la 0.0.14-beta.1 : AppImage avec mise à jour automatique, et paquet .deb. Terminaux bash, zsh ou fish, clés dans le trousseau du bureau (GNOME Trousseau, KWallet), corbeille du gestionnaire de fichiers.
 
-**Et macOS ou Linux ?**
-Pas pour l'instant : MCF-IDE est fait pour Windows.
+**Et macOS ?**
+Pas pour l'instant.
 
 ## 🧭 Feuille de route
 
-Livré dans la **0.0.13** : débogueur, scripts du projet, historique local, règles de projet pour l'IA, plan mis à jour tout seul, canal bêta, statistiques de travail.
+À venir dans la **0.0.13** (en cours, rien de livré) :
 
-Prochaines étapes :
-
-- [ ] **Déboguer JavaScript et TypeScript sous Node** (js-debug).
-- [ ] **Points d'arrêt conditionnels** et fichier de lancement par projet (`.mcf-ide/lancement.json`).
-- [ ] **Statistiques sur mcfstudio.fr**, pour les comptes qui le veulent.
+- [ ] **Débogueur** (protocole DAP) : points d'arrêt, pas à pas, variables, pile d'appels, console. Python (debugpy), Rust, C et C++ (lldb-dap ou CodeLLDB), JavaScript et TypeScript sous Node (js-debug).
+- [ ] **Bouton ▶ pour les scripts du projet** : `package.json`, `Cargo.toml`, `Makefile`, `deno.json`, lancés dans un terminal.
+- [ ] **Règles de projet pour l'IA** (`.mcf-ide/regles.md`, `AGENTS.md`, `CLAUDE.md`), suivies seulement après ton accord sur leur contenu exact.
+- [ ] **Plan du projet mis à jour tout seul** après chaque changement.
+- [ ] **Historique local d'un fichier** : anciennes versions gardées à chaque enregistrement, comparaison et retour.
+- [ ] **Canal bêta** pour les comptes premium de mcfstudio.fr.
+- [ ] **Statistiques de travail**, gardées sur ton PC : temps actif, projets, langages.
 
 À l'étude, sans date : exécuter le code de certains plugins dans un programme isolé, sans réseau ni accès aux fichiers par défaut.
+
 ## 💬 Communauté
 
-- Site du studio : **[mcfstudio.fr](https://mcfstudio.fr)**, et la [page de MCF-IDE](https://mcfstudio.fr/telechargements/mcf-ide).
+- Site du studio : **[mcfstudio.fr](https://mcfstudio.fr)**
 - Nouveautés de chaque version : onglet [Releases](https://github.com/MCF-Studio/mcf-ide-releases/releases).
 
 <!-- lien Discord à ajouter ici quand l'invitation publique est connue -->
@@ -306,11 +290,9 @@ It is an alternative to VS Code and Cursor, built with **Tauri 2, Rust, Vue 3 an
 
 - **AI built in**: chat and Agent mode with **Claude** (through Claude Code), **Codex**, local models with **Ollama** and LM Studio, or OpenAI, Mistral, Gemini, OpenRouter and any OpenAI-compatible endpoint. Inline edit (Ctrl+I), per-file undo, up to 4 parallel chats.
 - **MCP servers** (Model Context Protocol): local stdio or Streamable HTTP, import from Claude Desktop, Claude Code, VS Code or Cursor, per-tool approval.
-- **Editor**: Monaco, split panes, command palette, search everywhere, LSP for Rust, Python, Go and C/C++, project-wide search and replace, integrated terminal, full Git client, self-updating project architecture map.
-- **Debugger** (DAP): breakpoints, stepping, call stack, variables and debug console for Python (debugpy), Rust, C and C++ (lldb-dap), with one-click adapter install.
-- **Workflow tools**: one-click project scripts (npm, cargo, make, deno), encrypted local file history, project rules for the AI (AGENTS.md, CLAUDE.md) applied only after approval, local work statistics, beta update channel for premium members.
+- **Editor**: Monaco, split panes, command palette, search everywhere, LSP for Rust, Python, Go and C/C++, project-wide search and replace, integrated terminal, full Git client, project architecture map.
 - **Plugins**: themes, icon themes, grammars and snippets from **Open VSX**, `.vsix` files or your VS Code install. No extension code is executed.
 - **Security first**: workspace trust, a clearly marked and session-only Bypass mode, secrets never read by the AI, API keys in the Windows Credential Manager, **Authenticode-signed installer ("MCF Studio")** and signed automatic updates.
-- **Interface in French.** Windows x64 only for now. Source code is not public; the license is not chosen yet.
+- **Interface in French.** Windows x64, and **Linux x64 in beta** (AppImage with auto-update, .deb). Source code is not public; the license is not chosen yet.
 
-**[Download the latest version for Windows](https://github.com/MCF-Studio/mcf-ide-releases/releases/latest/download/MCF-IDE_x64-setup.exe)**
+**[Download the latest version for Windows](https://github.com/MCF-Studio/mcf-ide-releases/releases/latest)**
